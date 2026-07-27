@@ -127,6 +127,9 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
+# Persisted vector store (generated locally, see PERSIST_DIR in the notebook)
+chroma_store/
+
 # Environments
 .env
 .venv
