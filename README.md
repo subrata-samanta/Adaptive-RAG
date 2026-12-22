@@ -1,6 +1,6 @@
-# 🧠 Intelligent Context-Aware Information System
+# Adaptive RAG with LangGraph: query routing, grading and self-correction
 
-> A sophisticated retrieval and generation system that intelligently routes queries and guarantees high-quality, factual responses through multi-stage verification
+A notebook that builds an adaptive retrieval-augmented generation (RAG) agent. It sends each question either to a Chroma vector store or to Tavily web search, grades the retrieved documents, checks the answer against its sources, and rewrites the question when the results fall short. Runs on Groq-hosted models and free Hugging Face embeddings.
 
 ![System Architecture](https://github.com/subrata-samanta/Adaptive-RAG/blob/058d270ce58d0f96f190c9f490b0082ad9404057/system_architecture.png)
 
@@ -54,10 +54,10 @@ A specialized vector-based knowledge index containing:
 
 ```bash
 # Clone this repository
-git clone https://github.com/username/intelligent-information-system.git
+git clone https://github.com/subrata-samanta/Adaptive-RAG.git
 
 # Navigate to project directory
-cd intelligent-information-system
+cd Adaptive-RAG
 
 # Install dependencies
 pip install -r requirements.txt
@@ -65,5 +65,18 @@ pip install -r requirements.txt
 
 ### Environment Setup
 
-Create a `.env` file with the following variables:
+Copy `.env.example` to `.env` and fill in your keys:
 
+```bash
+GROQ_API_KEY=        # required, https://console.groq.com/keys
+TAVILY_API_KEY=      # required, https://app.tavily.com/
+LANGCHAIN_API_KEY=   # optional, turns on LangSmith tracing
+```
+
+Then open `Adaptive_Rag_Agent.ipynb` in Jupyter and run the cells in order.
+
+## Related projects
+
+- [Self-Healing-RAG](https://github.com/subrata-samanta/Self-Healing-RAG): corrective RAG with HyDE, reranking and web-search fallback
+- [RL-Self-Improving-RAG](https://github.com/subrata-samanta/RL-Self-Improving-RAG): RAG with a document ranker trained by policy gradients
+- [Hybrid-Graph-RAG-Financial-Analyser](https://github.com/subrata-samanta/Hybrid-Graph-RAG-Financial-Analyser): Neo4j knowledge graph plus vector search over an annual report
